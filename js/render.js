@@ -47,7 +47,7 @@ function renderCompass(s) {
   const mode = s.settings.mode || 'slow';
 
   const rankScale = RANKS.map((r) => {
-    const on = rank.key === r.key ? ' is-current' : '';
+    const on = done && rank.key === r.key ? ' is-current' : '';
     return `<li class="rank-pip${on}"><span>${escHtml(r.label)}</span></li>`;
   }).join('');
 
@@ -69,9 +69,10 @@ function renderCompass(s) {
       <div class="compass__radar">${viz.radar(VIRTUES, [{ values: s.scores, color: 'var(--accent)' }], { max: 100, ariaLabel: 'Virtue radar chart', frame: false })}</div>
       <div class="compass__summary">
         <p class="eyebrow">Maturity rank</p>
-        <h2 class="rank-name">${escHtml(rank.label)}</h2>
-        <p class="rank-blurb">${escHtml(rank.blurb)}</p>
-        ${done ? `<p class="dominant">Leaning <strong>${escHtml(dom.label)}</strong> · overall ${s.scores.overall}/100</p>` : `<p class="dominant">Run a probe to chart your virtues.</p>`}
+        <h2 class="rank-name">${done ? escHtml(rank.label) : 'Not assessed'}</h2>
+        <p class="rank-blurb">${done ? escHtml(rank.blurb) : 'Nothing has been answered yet. Finish one probe in Slow mode to see a rank.'}</p>
+        ${done ? `<p class="dominant">Leaning <strong>${escHtml(dom.label)}</strong> · overall ${s.scores.overall}/100 · from ${done} of ${THEMES.length} probes</p>` : ''}
+        <p class="rank-limits">A prompt for reflection, not a validated measure of a person. The score comes from words and structure in your answers. Do not use it to assess someone else.</p>
         <ol class="rank-scale">${rankScale}</ol>
         <button class="btn btn--ghost btn--sm virtues-link" id="openVirtues">What do the virtues mean?</button>
       </div>
